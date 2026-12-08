@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b17">
+<title>Salah Tracker</title>
+<style>
+:root{--bg:#0d1713;--panel:#17251f;--panel2:#1b2b24;--line:rgba(255,255,255,.08);--muted:#9aa9a1;--text:#edf5f0;--green:#55bd9c;--green2:#2f8f73;--danger:#e58b8b;--shadow:0 12px 30px rgba(0,0,0,.16)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3028 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.shell{max-width:960px;margin:0 auto;padding:24px 22px 40px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:12px}.brand{font-size:21px;font-weight:750;letter-spacing:-.3px}.greeting{color:var(--muted);margin-top:1px}.userline{font-size:12px;color:#8fa69a;margin-top:4px}.userline strong{color:var(--green);letter-spacing:1px}.nav{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}.nav button,.ghost{border:1px solid var(--line);background:#17241e;color:#dce8e1;border-radius:12px;padding:10px 15px}.nav button.active,.primary{background:var(--green);color:#082018;border-color:transparent;font-weight:650}.nav button:hover,.ghost:hover{border-color:#4b987f}.logout{margin-top:4px}.grid{display:grid;gap:11px}.stats{grid-template-columns:repeat(6,minmax(0,1fr));margin:14px 0 11px}.stat,.panel{background:linear-gradient(145deg,rgba(28,44,36,.96),rgba(22,35,29,.96));border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px 15px;min-height:130px}.stat-label{font-size:13px;color:var(--muted);min-height:23px}.stat-value{font-size:27px;line-height:1.25;font-weight:750;color:var(--green);margin:5px 0 3px}.stat-sub{font-size:13px;color:var(--muted)}.main-grid{grid-template-columns:1fr 1fr}.panel{padding:18px 17px}.panel h2{font-size:16px;margin:0 0 12px;font-weight:720}.today{text-align:center;min-height:300px}.today h2{text-align:left}.ring{width:130px;height:130px;border-radius:50%;margin:8px auto 13px;display:grid;place-items:center;background:conic-gradient(var(--green) var(--progress,0%),#29483b 0);position:relative}.ring:before{content:"";position:absolute;inset:10px;border-radius:50%;background:#192820}.ring span{position:relative;font-size:20px;font-weight:750}.muted{color:var(--muted)}.today .muted{margin:6px 0}.primary{border:0;border-radius:11px;padding:11px 17px;margin-top:8px}.primary:hover{background:#70d0ae}.chart{height:178px;display:flex;align-items:flex-end;justify-content:space-around;gap:9px;padding:12px 2px 0}.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:0}.bar-number{font-size:11px;color:var(--muted)}.bar{width:min(34px,70%);height:var(--h);min-height:3px;background:var(--green2);border-radius:5px 5px 1px 1px}.bar-day{font-size:11px;color:var(--muted)}.section{margin-top:14px}.hidden{display:none!important}.record-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.form-group{padding:14px 0;border-bottom:1px solid var(--line)}.form-group:last-child{border-bottom:0}.form-group h3{margin:0 0 10px;font-size:14px}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{display:flex;align-items:center;gap:9px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#14221b;color:#e3eee7}.check input{accent-color:var(--green);width:17px;height:17px}.field{width:100%;background:#101c16;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px}.field:focus{outline:2px solid #459b7d;outline-offset:1px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.danger{color:#ffc0c0;border-color:rgba(229,139,139,.3)}.history-list{display:grid;gap:9px}.history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#14221b}.history-date{font-weight:650}.history-meta{font-size:12px;color:var(--muted)}.pill{font-size:12px;padding:4px 8px;border-radius:20px;background:#254438;color:#9ce0c4;white-space:nowrap}.empty{text-align:center;padding:32px 12px;color:var(--muted)}.auth-wrap{max-width:440px;margin:7vh auto;padding:0 18px}.auth-card{padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.auth-card h1{font-size:22px;margin:0 0 5px}.auth-card p{color:var(--muted);margin:0 0 18px}.auth-card label{display:block;font-size:13px;color:#b9c9c0;margin:13px 0 6px}.auth-card .primary{width:100%;margin-top:15px}.auth-switch{margin-top:15px;text-align:center;font-size:13px;color:var(--muted)}.linkbtn{background:none;border:0;color:var(--green);text-decoration:underline;padding:0}.notice{font-size:12px;color:#a9b9b0;background:#1b3027;border-radius:10px;padding:10px 12px;margin-top:15px}.id-box{font-size:27px;letter-spacing:5px;font-weight:800;color:var(--green);text-align:center;background:#102019;border:1px dashed #4b987f;border-radius:12px;padding:14px;margin:14px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e4f7ed;color:#10251c;padding:10px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:10;font-weight:650}.small{font-size:12px}.footer{margin-top:18px;color:#74877c;font-size:11px;text-align:center}
+@media(max-width:800px){.stats{grid-template-columns:repeat(3,1fr)}.stat{min-height:112px}.main-grid{grid-template-columns:1fr}.record-layout{grid-template-columns:1fr}}
+@media(max-width:480px){.shell{padding:17px 13px 30px}.top{align-items:center}.brand{font-size:19px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:13px;min-height:105px}.stat-value{font-size:24px}.nav button{padding:9px 12px}.panel{padding:15px}.checks{grid-template-columns:1fr 1fr}.logout{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div id="auth" class="auth-wrap hidden">
+  <div class="auth-card" id="loginCard">
+    <h1>🕌 Salah Tracker</h1><p>Sign in with your six-digit tracker ID.</p>
+    <label for="loginId">Your 6-digit user ID</label><input class="field" id="loginId" inputmode="numeric" maxlength="6" placeholder="e.g. 482193">
+    <button class="primary" id="loginBtn">Open my tracker</button>
+    <div class="auth-switch">New here? <button class="linkbtn" id="showCreate">Create a tracker</button></div>
+    <div class="notice">Your records are stored in this browser. Keep your ID safe. This standalone version does not sync across devices.</div>
+  </div>
+  <div class="auth-card hidden" id="createCard">
+    <h1>Create your tracker</h1><p>Your personal six-digit ID will be generated automatically.</p>
+    <label for="newName">Your name</label><input class="field" id="newName" maxlength="32" placeholder="Enter your name">
+    <button class="primary" id="createBtn">Generate my 6-digit ID</button>
+    <div id="createdId" class="hidden"><div class="notice">Your tracker ID — save it somewhere safe so you can sign in again in this browser.</div><div class="id-box" id="idDisplay"></div><button class="primary" id="continueBtn">Continue to dashboard</button></div>
+    <div class="auth-switch"><button class="linkbtn" id="showLogin">I already have an ID</button></div>
+  </div>
+</div>
+<div id="app" class="shell hidden">
+  <header class="top">
+    <div><div class="brand">🕌 Salah Tracker</div><div class="greeting" id="greeting">As-salamu alaykum</div><div class="userline">Tracker ID: <strong id="userIdText"></strong></div></div>
+    <button class="ghost logout" id="logoutBtn">Log out</button>
+  </header>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-tab="dashboard">Dashboard</button><button data-tab="record">Daily record</button><button data-tab="history">History</button>
+  </nav>
+  <section id="dashboard" class="tab">
+    <div class="grid stats">
+      <div class="stat"><div class="stat-label">Current streak</div><div class="stat-value" id="streak">0 days</div><div class="stat-sub">All 5 Fardh</div></div>
+      <div class="stat"><div class="stat-label">30-day Fardh</div><div class="stat-value" id="fardhPercent">0%</div><div class="stat-sub" id="fardhCount">0 of 150</div></div>
+      <div class="stat"><div class="stat-label">Sunnah (30 days)</div><div class="stat-value" id="sunnahCount">0</div><div class="stat-sub">Days recorded</div></div>
+      <div class="stat"><div class="stat-label">Nafil (30 days)</div><div class="stat-value" id="nafilCount">0</div><div class="stat-sub">Days recorded</div></div>
+      <div class="stat"><div class="stat-label">Witr (30 days)</div><div class="stat-value" id="witrCount">0</div><div class="stat-sub">Days recorded</div></div>
+      <div class="stat"><div class="stat-label">Tahajjud (30 days)</div><div class="stat-value" id="tahajjudCount">0</div><div class="stat-sub">Nights completed</div></div>
+    </div>
+    <div class="grid main-grid">
+      <div class="panel today"><h2 id="todayTitle">Today</h2><div class="ring" id="ring"><span id="todayProgress">0/5</span></div><div class="muted">Fardh prayers completed</div><div class="muted" id="tahajjudStatus">Tahajjud: Not yet recorded</div><button class="primary" id="recordToday">Record today’s prayers</button></div>
+      <div class="panel"><h2>Last 7 days (Fardh)</h2><div class="chart" id="weekChart"></div></div>
+    </div>
+    <div class="panel section"><h2>Recent activity</h2><div id="recentActivity" class="history-list"></div></div>
+  </section>
+  <section id="record" class="tab hidden">
+    <div class="panel">
+      <h2>Daily prayer record</h2><p class="muted small">Choose a date and tick the prayers you completed. You can edit a previous date at any time.</p>
+      <label class="small muted" for="recordDate">Record date</label><input class="field" type="date" id="recordDate">
+      <div class="record-layout">
+        <div>
+          <div class="form-group"><h3>Fardh prayers</h3><div class="checks" id="fardhChecks"></div></div>
+          <div class="form-group"><h3>Additional prayers</h3><div class="checks" id="extraChecks"></div></div>
+        </div>
+        <div>
+          <div class="form-group"><h3>Notes (optional)</h3><textarea class="field" id="recordNotes" rows="5" maxlength="300" placeholder="Add a short note..."></textarea></div>
+          <div class="notice">A prayer is counted once per day. Updating a date replaces that date’s saved entry.</div>
+          <div class="actions"><button class="primary" id="saveRecord">Save daily record</button><button class="ghost" id="clearRecord">Clear this date</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="history" class="tab hidden">
+    <div class="panel"><h2>Prayer history</h2><p class="muted small">All saved dates, newest first.</p><div id="historyList" class="history-list"></div></div>
+    <div class="actions"><button class="ghost" id="exportBtn">Export my records (JSON)</button><label class="ghost" for="importFile">Import records</label><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+  </section>
+  <div class="footer">A personal habit tracker · Keep your tracker ID private</div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const STORE = 'salahTrackerUsers_v1', SESSION = 'salahTrackerSession_v1';
+  const fardhNames = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+  const extraNames = ['Sunnah','Nafil','Witr','Tahajjud'];
+  let user = null, activeId = null, pendingId = null;
+  const todayKey = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+  const dateObj = key => new Date(key+'T12:00:00');
+  const prettyDate = key => dateObj(key).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+  const getUsers = () => { try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch{return {}} };
+  const setUsers = users => localStorage.setItem(STORE,JSON.stringify(users));
+  const saveUser = () => { const users=getUsers(); users[activeId]=user; setUsers(users); };
+  const toast = msg => { $('toast').textContent=msg; $('toast').classList.remove('hidden'); setTimeout(()=>$('toast').classList.add('hidden'),2300); };
+  const showAuth = () => { $('app').classList.add('hidden'); $('auth').classList.remove('hidden'); $('loginCard').classList.remove('hidden'); $('createCard').classList.add('hidden'); };
+  const showApp = () => { $('auth').classList.add('hidden'); $('app').classList.remove('hidden'); $('greeting').textContent=`As-salamu alaykum, ${user.name}`; $('userIdText').textContent=activeId; $('recordDate').value=todayKey(); renderAll(); };
+  const makeId = () => { const users=getUsers(); let id; do{id=String(Math.floor(100000+Math.random()*900000));}while(users[id]); return id; };
+  const createChecks = (container,names,prefix) => { $(container).innerHTML=names.map((n,i)=>`<label class="check"><input type="checkbox" id="${prefix}${i}"><span>${n}</span></label>`).join(''); };
+  createChecks('fardhChecks',fardhNames,'f');
+  createChecks('extraChecks',extraNames,'x');
+  const blankEntry = () => ({fardh:[false,false,false,false,false],extras:{Sunnah:false,Nafil:false,Witr:false,Tahajjud:false},notes:''});
+  const getEntry = key => user.records[key] || blankEntry();
+  const allDone = entry => entry.fardh.every(Boolean);
+  const dayDiff = (a,b) => Math.round((dateObj(b)-dateObj(a))/86400000);
+  function calculateStreak(){
+    const keys=Object.keys(user.records).sort().reverse(); let cursor=todayKey();
+    if(!user.records[cursor] || !allDone(user.records[cursor])) cursor=keys.find(k=>k<cursor && allDone(user.records[k])) || '';
+    if(!cursor)return 0; let count=0;
+    while(user.records[cursor] && allDone(user.records[cursor])){count++;const d=dateObj(cursor);d.setDate(d.getDate()-1);cursor=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+    return count;
+  }
+  function renderDashboard(){
+    const today=getEntry(todayKey()), done=today.fardh.filter(Boolean).length;
+    $('streak').textContent=calculateStreak()+' days';
+    let total=0,sunnah=0,nafil=0,witr=0,tahajjud=0; const cutoff=dateObj(todayKey());cutoff.setDate(cutoff.getDate()-29);
+    Object.entries(user.records).forEach(([k,e])=>{if(dateObj(k)>=cutoff&&dateObj(k)<=dateObj(todayKey())){total+=e.fardh.filter(Boolean).length;if(e.extras.Sunnah)sunnah++;if(e.extras.Nafil)nafil++;if(e.extras.Witr)witr++;if(e.extras.Tahajjud)tahajjud++;}});
+    $('fardhCount').textContent=`${total} of 150`; $('fardhPercent').textContent=Math.round(total/150*100)+'%';
+    $('sunnahCount').textContent=sunnah;$('nafilCount').textContent=nafil;$('witrCount').textContent=witr;$('tahajjudCount').textContent=tahajjud;
+    $('todayTitle').textContent='Today, '+user.name; $('todayProgress').textContent=done+'/5'; $('ring').style.setProperty('--progress',(done/5*100)+'%');
+    $('tahajjudStatus').textContent='Tahajjud: '+(today.extras.Tahajjud?'Completed':'Not yet recorded');
+    const labels=[]; for(let i=6;i>=0;i--){const d=dateObj(todayKey());d.setDate(d.getDate()-i);const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;labels.push({key:k,label:d.toLocaleDateString(undefined,{weekday:'short'}),n:(user.records[k]?.fardh||[]).filter(Boolean).length});}
+    $('weekChart').innerHTML=labels.map(x=>`<div class="bar-wrap"><div class="bar-number">${x.n}</div><div class="bar" style="--h:${Math.max(3,x.n/5*100)}%"></div><div class="bar-day">${x.label}</div></div>`).join('');
+    const recent=Object.keys(user.records).sort().reverse().slice(0,3); $('recentActivity').innerHTML=recent.length?recent.map(k=>historyRow(k,false)).join(''):'<div class="empty">No records yet. Start by recording today’s prayers.</div>';
+  }
+  function historyRow(k,withButton=true){const e=user.records[k],n=e.fardh.filter(Boolean).length;return `<div class="history-item"><div><div class="history-date">${prettyDate(k)}</div><div class="history-meta">${fardhNames.filter((_,i)=>e.fardh[i]).join(' · ')||'No Fardh marked'}${e.extras.Tahajjud?' · Tahajjud':''}</div></div><div style="display:flex;align-items:center;gap:8px"><span class="pill">${n}/5 Fardh</span>${withButton?`<button class="ghost small" data-edit="${k}">Edit</button>`:''}</div></div>`;}
+  function renderHistory(){const keys=Object.keys(user.records).sort().reverse();$('historyList').innerHTML=keys.length?keys.map(k=>historyRow(k,true)).join(''):'<div class="empty">Your saved prayer records will appear here.</div>'; $('historyList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{openRecord(b.dataset.edit);}));}
+  function loadRecord(){const k=$('recordDate').value||todayKey(),e=getEntry(k);fardhNames.forEach((_,i)=>$('f'+i).checked=!!e.fardh[i]);extraNames.forEach(n=>$('x'+extraNames.indexOf(n)).checked=!!e.extras[n]);$('recordNotes').value=e.notes||'';}
+  function openRecord(k){switchTab('record');$('recordDate').value=k;loadRecord();}
+  function saveRecord(){const k=$('recordDate').value;if(!k){toast('Choose a date first');return;}const entry={fardh:fardhNames.map((_,i)=>$('f'+i).checked),extras:{},notes:$('recordNotes').value.trim()};extraNames.forEach((n,i)=>entry.extras[n]=$('x'+i).checked);if(!entry.fardh.some(Boolean)&&!Object.values(entry.extras).some(Boolean)&&!entry.notes){delete user.records[k];}else user.records[k]=entry;saveUser();renderAll();toast('Daily record saved');}
+  function clearRecord(){const k=$('recordDate').value;if(!k)return;delete user.records[k];saveUser();loadRecord();renderAll();toast('Record cleared');}
+  function switchTab(tab){document.querySelectorAll('.tab').forEach(el=>el.classList.toggle('hidden',el.id!==tab));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='record')loadRecord();if(tab==='history')renderHistory();}
+  function renderAll(){renderDashboard();renderHistory();loadRecord();}
+  $('showCreate').onclick=()=>{$('loginCard').classList.add('hidden');$('createCard').classList.remove('hidden');};
+  $('showLogin').onclick=()=>{$('createCard').classList.add('hidden');$('loginCard').classList.remove('hidden');};
+  $('createBtn').onclick=()=>{const name=$('newName').value.trim();if(!name){toast('Please enter your name');return;}pendingId=makeId();$('idDisplay').textContent=pendingId;$('createdId').classList.remove('hidden');$('createBtn').disabled=true;};
+  $('continueBtn').onclick=()=>{activeId=pendingId;user={name:$('newName').value.trim(),records:{},createdAt:new Date().toISOString()};saveUser();localStorage.setItem(SESSION,activeId);showApp();};
+  $('loginBtn').onclick=()=>{const id=$('loginId').value.trim();if(!/^\d{6}$/.test(id)){toast('Enter a valid 6-digit ID');return;}const found=getUsers()[id];if(!found){toast('ID not found in this browser.');return;}activeId=id;user=found;localStorage.setItem(SESSION,id);showApp();};
+  $('loginId').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,6));
+  $('logoutBtn').onclick=()=>{localStorage.removeItem(SESSION);user=null;activeId=null;showAuth();};
+  document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+  $('recordToday').onclick=()=>openRecord(todayKey());$('recordDate').onchange=loadRecord;$('saveRecord').onclick=saveRecord;$('clearRecord').onclick=clearRecord;
+  $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({userId:activeId,name:user.name,records:user.records},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`salah-records-${activeId}.json`;a.click();URL.revokeObjectURL(url);};
+  $('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data.records||typeof data.records!=='object')throw Error();user.records={...user.records,...data.records};saveUser();renderAll();toast('Records imported');}catch{toast('Could not read that records file');}e.target.value='';};
+  const session=localStorage.getItem(SESSION),users=getUsers();if(session&&users[session]){activeId=session;user=users[session];showApp();}else showAuth();
+})();
+</script>
+</body>
+</html>
